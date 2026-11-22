@@ -67,7 +67,7 @@ public class SoundEventKeyframe extends DelayKeyframe {
         super.run(context, onCompletion);
     }
 
-    private void playSound(PlayerRef playerRef, int soundEventIndex) {
+    void playSound(PlayerRef playerRef, int soundEventIndex) {
         var ref = playerRef.getReference();
         if (position != null && ref != null) {
             var store = ref.getStore();

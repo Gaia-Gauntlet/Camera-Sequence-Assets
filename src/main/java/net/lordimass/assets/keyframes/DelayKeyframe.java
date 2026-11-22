@@ -29,7 +29,7 @@ public class DelayKeyframe extends GlobalAwaitedKeyframe {
         super();
     }
 
-    public DelayKeyframe(boolean waitForCompletion, float durationSeconds) {
+    public DelayKeyframe(boolean waitForCompletion, double durationSeconds) {
         super(waitForCompletion);
         this.durationSeconds = durationSeconds;
     }

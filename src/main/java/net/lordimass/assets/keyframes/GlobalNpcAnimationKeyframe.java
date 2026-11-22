@@ -8,6 +8,12 @@ import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.protocol.AnimationSlot;
+import com.hypixel.hytale.protocol.packets.entities.PlayAnimation;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.entity.Entity;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
+import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.entities.NPCEntity;
 import lombok.Getter;
@@ -15,6 +21,9 @@ import net.lordimass.components.NpcSelector;
 import net.lordimass.utils.SequenceNpcUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.concurrent.TimeUnit;
 
 public class GlobalNpcAnimationKeyframe extends DelayKeyframe {
     public static final BuilderCodec<@NotNull GlobalNpcAnimationKeyframe> CODEC = BuilderCodec
@@ -48,24 +57,37 @@ public class GlobalNpcAnimationKeyframe extends DelayKeyframe {
         var store = ctx.world().getEntityStore().getStore();
         SequenceNpcUtils.applyToAllMatching(
             store, selector,
-            this::playAnimation,
+            (i, chunk, buffer) -> playAnimation(ctx, i, chunk, buffer),
             NPCEntity.getComponentType()
         );
         super.run(ctx, onCompletion);
     }
 
     private void playAnimation(
+        SequenceContext ctx,
         int i,
         ArchetypeChunk<EntityStore> chunk,
         CommandBuffer<EntityStore> buffer
     ) {
-        var npcEntityComponentType = NPCEntity.getComponentType();
-        assert npcEntityComponentType != null;
-        var npc = chunk.getComponent(i, npcEntityComponentType);
-        assert npc != null;
+        Model model = null;
+        final var modelComponent = chunk.getComponent(i, ModelComponent.getComponentType());
+        if (modelComponent != null) model = modelComponent.getModel();
 
-        var ref = chunk.getReferenceTo(i);
-        if (npc.getWorld() == null) return;
-        npc.getWorld().execute(() -> npc.playAnimation(ref, animationSlot, animationId, buffer));
+        if (animationSlot != AnimationSlot.Action && animationSlot != AnimationSlot.Emote && animationId != null && model != null && !model.getAnimationSetMap().containsKey(animationId)) {
+            Entity.LOGGER.atWarning().atMostEvery(1, TimeUnit.MINUTES).log("Missing animation '%s' for Model '%s'", animationId, model.getModelAssetId());
+            return;
+        }
+
+        final var networkIdComponent = chunk.getComponent(i, NetworkId.getComponentType());
+        assert networkIdComponent != null;
+        final var animationPacket = new PlayAnimation(networkIdComponent.getId(), null, animationId, animationSlot);
+
+        var targetPlayers = new HashSet<PlayerRef>();
+        if (ctx.targetPlayer() != null) targetPlayers.add(ctx.targetPlayer());
+        else targetPlayers.addAll(ctx.world().getPlayerRefs());
+
+        for (PlayerRef playerRef : targetPlayers) {
+            playerRef.getPacketHandler().writeNoCache(animationPacket);
+        }
     }
 }
