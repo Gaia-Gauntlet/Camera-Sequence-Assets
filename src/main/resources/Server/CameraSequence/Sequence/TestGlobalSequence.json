@@ -105,7 +105,8 @@
           }
         ]
       },
-      "WaitForCompletion": false
+      "WaitForCompletion": false,
+      "Enabled": false
     },
     {
       "Id": "SpawnNpc",

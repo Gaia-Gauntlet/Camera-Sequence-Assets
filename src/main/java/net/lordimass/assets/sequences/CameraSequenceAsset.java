@@ -109,6 +109,7 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
 
             // Add a dud frame for non-camera frames to ensure future frames still line up
             if (!(keyframe instanceof CameraKeyframe camFrame)) {
+                if (keyframe instanceof GlobalKeyframe gFrame && !gFrame.isEnabled()) continue;
                 if (prevKeyframeBuilder != null && keyframe.getDurationSeconds() != 0 && keyframe.isWaitForCompletion()) {
                     var frame = buildKeyframeWithDuration(
                         prevKeyframeBuilder,
@@ -206,7 +207,7 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
         var world = Universe.get().getWorld(worldUuid);
         if (world == null) return;
         for (SequenceKeyframe keyframe : keyframes) {
-            if (!(keyframe instanceof GlobalKeyframe gFrame)) continue;
+            if (!(keyframe instanceof GlobalKeyframe gFrame) || !gFrame.isEnabled()) continue;
             world.scheduleAfter(
                 () -> gFrame.run(ctx),
                 (long) (keyframe.getStartTimestamp(this.keyframes) * 1000000),

@@ -56,6 +56,11 @@ public class GlobalSequenceAsset extends SequenceAsset {
             return;
         }
         var frame = frames.removeFirst();
+        if (!frame.isEnabled()) {
+            play0(context, onComplete, frames);
+            return;
+        }
+
         if (frame.isWaitForCompletion()) {
             frame.run(context, () -> play0(context, onComplete, frames));
         } else {
