@@ -3,6 +3,7 @@ package net.lordimass.assets.keyframes;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import lombok.Getter;
 import net.lordimass.assets.sequences.SequenceAsset;
 import org.jspecify.annotations.NonNull;
@@ -28,16 +29,21 @@ public class PlaySequenceKeyframe extends GlobalAwaitedKeyframe {
     @Getter private boolean global;
 
     @Override
-    public void run(SequenceContext context, @Nullable Runnable onCompletion) {
+    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
         var seq = getSequence();
         if (seq == null) {
             if (onCompletion != null) onCompletion.run();
             return;
         }
         if (global) {
-            seq.play(context.world(), null, onCompletion);
+            seq.play(ctx.world(), null, onCompletion);
         } else {
-            seq.play(context.world(), context.targetPlayer(), onCompletion);
+            if (ctx.targetPlayer() == null) {
+                for (PlayerRef playerRef : ctx.world().getPlayerRefs()) {
+                    seq.play(ctx.world(), playerRef, onCompletion);
+                }
+            }
+            else seq.play(ctx.world(), ctx.targetPlayer(), onCompletion);
         }
     }
 

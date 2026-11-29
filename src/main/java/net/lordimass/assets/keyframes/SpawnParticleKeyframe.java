@@ -88,20 +88,23 @@ public class SpawnParticleKeyframe extends GlobalKeyframe {
         }
 
         var spawnLocations = new HashSet<Transform>();
-        for (PlayerRef targetPlayer : targetPlayers) {
-            var calculatedTargetTransform = targetTransform.clone();
-            var ref = targetPlayer.getReference();
-            if (ref == null) continue;
-            var store = ref.getStore();
-            if (relativeToPlayer) {
+        if (relativeToPlayer) {
+            for (PlayerRef targetPlayer : targetPlayers) {
+                var calculatedTargetTransform = targetTransform.clone();
+                var ref = targetPlayer.getReference();
+                if (ref == null) continue;
+                var store = ref.getStore();
                 var playerTransformComp = store.getComponent(ref, TransformComponent.getComponentType());
                 var playerHeadRotation = store.getComponent(ref, HeadRotation.getComponentType());
                 if (playerTransformComp == null || playerHeadRotation == null) continue;
                 calculatedTargetTransform.getPosition().add(playerTransformComp.getPosition());
                 calculatedTargetTransform.getRotation().add(playerHeadRotation.getRotation());
+                spawnLocations.add(calculatedTargetTransform);
             }
-            spawnLocations.add(calculatedTargetTransform);
+        } else {
+            spawnLocations.add(targetTransform.clone());
         }
+
         if (spawnLocations.isEmpty()) spawnLocations.add(targetTransform);
 
         for (Transform spawnLocation : spawnLocations) {
