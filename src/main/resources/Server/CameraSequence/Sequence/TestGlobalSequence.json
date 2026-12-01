@@ -19,6 +19,10 @@
       }
     },
     {
+      "Id": "Weather",
+      "Weather": "Blood_Moon"
+    },
+    {
       "Id": "PlaySequence",
       "Sequence": {
         "Type": "Camera",
@@ -105,8 +109,7 @@
           }
         ]
       },
-      "WaitForCompletion": false,
-      "Enabled": false
+      "WaitForCompletion": false
     },
     {
       "Id": "SpawnNpc",
@@ -221,6 +224,9 @@
     {
       "Id": "TeleportPlayerHistory",
       "Backwards": 1
+    },
+    {
+      "Id": "Weather"
     }
   ]
 }

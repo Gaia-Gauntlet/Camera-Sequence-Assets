@@ -86,6 +86,7 @@ public class Main extends JavaPlugin {
         GlobalKeyframe.CODEC.register("TeleportPlayer", TeleportPlayerKeyframe.class, TeleportPlayerKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("TeleportPlayerHistory", TeleportPlayerHistoryKeyframe.class, TeleportPlayerHistoryKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
+        GlobalKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
 
         SequenceKeyframe.CODEC.register("Camera", CameraKeyframe.Keyframe.class, CameraKeyframe.Keyframe.CODEC);
         SequenceKeyframe.CODEC.register("CameraLookingAt", CameraKeyframe.KeyframeLookingAt.class, CameraKeyframe.KeyframeLookingAt.CODEC);
@@ -99,6 +100,7 @@ public class Main extends JavaPlugin {
         SequenceKeyframe.CODEC.register("TeleportPlayer", TeleportPlayerKeyframe.class, TeleportPlayerKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("TeleportPlayerHistory", TeleportPlayerHistoryKeyframe.class, TeleportPlayerHistoryKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
+        SequenceKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
 
         DepthOfFieldSettingsAsset.register(this);
 
