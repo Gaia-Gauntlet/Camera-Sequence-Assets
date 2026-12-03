@@ -1,0 +1,85 @@
+{
+  "Type": "Global",
+  "Keyframes": [
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 0
+      }
+    },
+    {
+      "Id": "Delay",
+      "Duration": 0.2
+    },
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 20
+      }
+    },
+    {
+      "Id": "Delay",
+      "Duration": 0.2
+    },
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 40
+      }
+    },
+    {
+      "Id": "Delay",
+      "Duration": 0.2
+    },
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 60
+      }
+    },
+    {
+      "Id": "Delay",
+      "Duration": 0.2
+    },
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 80
+      }
+    },
+    {
+      "Id": "Delay",
+      "Duration": 0.2
+    },
+    {
+      "Id": "Prefab",
+      "Prefab": "Testing/Prefab_Showcase_Auditorium",
+      "Transform": {
+        "X": 85,
+        "Y": 122,
+        "Z": 253,
+        "Yaw": 90
+      }
+    }
+  ]
+}

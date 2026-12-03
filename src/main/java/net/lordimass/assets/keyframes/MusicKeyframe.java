@@ -1,7 +1,6 @@
 package net.lordimass.assets.keyframes;
 
 import com.hypixel.hytale.builtin.audio.components.ForcedMusicTracker;
-import com.hypixel.hytale.builtin.audio.systems.ForcedMusicSystems;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -18,14 +17,14 @@ public class MusicKeyframe extends GlobalKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull MusicKeyframe> CODEC = BuilderCodec
         .builder(MusicKeyframe.class, MusicKeyframe::new, GlobalKeyframe.ABSTRACT_CODEC)
-        .documentation("Play a sound event.")
+        .documentation("Force play a music track.")
         .appendInherited(new KeyedCodec<>("MusicContainer", Codec.STRING),
             (c, v) -> c.music = v,
             MusicKeyframe::getMusic,
             (a, b) -> a.music = b.music
         )
         .addValidatorLate(MusicContainer.VALIDATOR_CACHE.getValidator()::late)
-        .documentation("The sound event to play.")
+        .documentation("The music container to play.")
         .add()
         .build();
 

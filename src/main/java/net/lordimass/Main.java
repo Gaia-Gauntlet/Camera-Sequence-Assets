@@ -89,6 +89,7 @@ public class Main extends JavaPlugin {
         GlobalKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("Music", MusicKeyframe.class, MusicKeyframe.CODEC);
+        GlobalKeyframe.CODEC.register("Prefab", GlobalPrefabKeyframe.class, GlobalPrefabKeyframe.CODEC);
 
         SequenceKeyframe.CODEC.register("Camera", CameraKeyframe.Keyframe.class, CameraKeyframe.Keyframe.CODEC);
         SequenceKeyframe.CODEC.register("CameraLookingAt", CameraKeyframe.KeyframeLookingAt.class, CameraKeyframe.KeyframeLookingAt.CODEC);
@@ -104,6 +105,7 @@ public class Main extends JavaPlugin {
         SequenceKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("Music", MusicKeyframe.class, MusicKeyframe.CODEC);
+        SequenceKeyframe.CODEC.register("Prefab", GlobalPrefabKeyframe.class, GlobalPrefabKeyframe.CODEC);
 
         DepthOfFieldSettingsAsset.register(this);
 
