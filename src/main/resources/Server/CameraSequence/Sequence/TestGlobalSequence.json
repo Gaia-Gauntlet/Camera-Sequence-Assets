@@ -23,6 +23,10 @@
       "Weather": "Blood_Moon"
     },
     {
+      "Id": "Music",
+      "MusicContainer": "Track_Void_Tension"
+    },
+    {
       "Id": "PlaySequence",
       "Sequence": {
         "Type": "Camera",
@@ -227,6 +231,9 @@
     },
     {
       "Id": "Weather"
+    },
+    {
+      "Id": "Music"
     }
   ]
 }

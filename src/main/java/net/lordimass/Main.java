@@ -74,6 +74,7 @@ public class Main extends JavaPlugin {
         CameraKeyframe.CODEC.register("TeleportPlayer", TeleportPlayerKeyframe.class, TeleportPlayerKeyframe.CODEC);
         CameraKeyframe.CODEC.register("TeleportPlayerHistory", TeleportPlayerHistoryKeyframe.class, TeleportPlayerHistoryKeyframe.CODEC);
         CameraKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
+        CameraKeyframe.CODEC.register("Music", MusicKeyframe.class, MusicKeyframe.CODEC);
 
         GlobalKeyframe.CODEC.register("Delay", DelayKeyframe.class, DelayKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("Message", MessageKeyframe.class, MessageKeyframe.CODEC);
@@ -87,6 +88,7 @@ public class Main extends JavaPlugin {
         GlobalKeyframe.CODEC.register("TeleportPlayerHistory", TeleportPlayerHistoryKeyframe.class, TeleportPlayerHistoryKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
         GlobalKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
+        GlobalKeyframe.CODEC.register("Music", MusicKeyframe.class, MusicKeyframe.CODEC);
 
         SequenceKeyframe.CODEC.register("Camera", CameraKeyframe.Keyframe.class, CameraKeyframe.Keyframe.CODEC);
         SequenceKeyframe.CODEC.register("CameraLookingAt", CameraKeyframe.KeyframeLookingAt.class, CameraKeyframe.KeyframeLookingAt.CODEC);
@@ -101,6 +103,7 @@ public class Main extends JavaPlugin {
         SequenceKeyframe.CODEC.register("TeleportPlayerHistory", TeleportPlayerHistoryKeyframe.class, TeleportPlayerHistoryKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("SpawnParticle", SpawnParticleKeyframe.class, SpawnParticleKeyframe.CODEC);
         SequenceKeyframe.CODEC.register("Weather", GlobalWeatherKeyframe.class, GlobalWeatherKeyframe.CODEC);
+        SequenceKeyframe.CODEC.register("Music", MusicKeyframe.class, MusicKeyframe.CODEC);
 
         DepthOfFieldSettingsAsset.register(this);
 
