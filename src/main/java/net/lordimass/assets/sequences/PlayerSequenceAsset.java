@@ -30,8 +30,12 @@ public abstract class PlayerSequenceAsset extends SequenceAsset {
     abstract void play(@Nonnull SequenceContext ctx, @Nonnull PlayerRef playerRef, @Nullable Runnable onComplete);
 
     public void play(@Nonnull SequenceContext ctx, @Nonnull World world, @Nullable Runnable onComplete) {
-        for (PlayerRef playerRef : world.getPlayerRefs()) {
-            play(ctx, playerRef, onComplete);
+        var players = new java.util.ArrayList<>(world.getPlayerRefs());
+        if (players.isEmpty()) return;
+        // Only give the onComplete to the first one, to prevent triggering the onComplete multiple times.
+        play(ctx, players.removeFirst(), onComplete);
+        for (PlayerRef playerRef : players) {
+            play(ctx, playerRef, null);
         }
     }
 }
