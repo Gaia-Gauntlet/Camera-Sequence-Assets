@@ -46,7 +46,7 @@ public class RemoveSequenceCommand extends AbstractPlayerCommand {
             return;
         }
 
-        HytaleServer.SCHEDULED_EXECUTOR.execute(() -> {
+        HytaleServer.get().getTaskScheduler().execute(() -> {
             try {
                 seqStore.removeAssetWithPath(Path.of(seqName + ".json"));
                 context.sendMessage(

@@ -103,7 +103,7 @@ public class NewCameraSequenceCommand extends AbstractPlayerCommand {
             hideUiFlag.get(context)
         );
 
-        HytaleServer.SCHEDULED_EXECUTOR.execute(() -> {
+        HytaleServer.get().getTaskScheduler().execute(() -> {
             try {
                 seqStore.writeAssetToDisk(
                     pack,

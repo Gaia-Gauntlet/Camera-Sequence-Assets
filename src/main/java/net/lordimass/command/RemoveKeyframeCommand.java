@@ -78,7 +78,7 @@ public class RemoveKeyframeCommand extends AbstractPlayerCommand {
         }
         seq.removeKeyframe(frame);
 
-        HytaleServer.SCHEDULED_EXECUTOR.execute(() -> {
+        HytaleServer.get().getTaskScheduler().execute(() -> {
             try {
                 seqStore.writeAssetToDisk(pack, Map.of(Path.of(seqName + ".json"), seq),
                     SingleplayerModule.isOwner(playerRef));

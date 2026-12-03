@@ -13,12 +13,12 @@ import com.hypixel.hytale.server.core.entity.Frozen;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.validators.NPCRoleValidator;
 import lombok.Getter;
-import net.lordimass.components.SequenceEphemeral;
 import net.lordimass.components.NpcSelector;
 import net.lordimass.components.SequenceEntityComponent;
+import net.lordimass.components.SequenceEphemeral;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
@@ -82,14 +82,14 @@ public class GlobalSpawnNpcKeyframe extends GlobalKeyframe {
             return;
         }
         npcPlugin.spawnEntity(store, roleIndex, transform.getPosition(), transform.getRotation(), null,
-            (NPCEntity npc, Holder<EntityStore> holder, Store<EntityStore> store1) -> preAddToWorld(ctx, npc, holder, store1),
-            (NPCEntity npc, Ref<EntityStore> ref, Store<EntityStore> store1) -> postAddToWorld(ctx, npc, ref, store1)
+            (NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store1) -> preAddToWorld(ctx, npc, holder, store1),
+            (NPCComponent npc, Ref<EntityStore> ref, Store<EntityStore> store1) -> postAddToWorld(ctx, npc, ref, store1)
         );
 
         if (onCompletion != null) onCompletion.run();
     }
 
-    private void preAddToWorld(SequenceContext ctx, NPCEntity npc, Holder<EntityStore> holder, Store<EntityStore> store) {
+    private void preAddToWorld(SequenceContext ctx, NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store) {
         if (frozen) holder.addComponent(Frozen.getComponentType(), Frozen.get());
         if (ephemeral) holder.addComponent(SequenceEphemeral.getComponentType(), SequenceEphemeral.get());
 
@@ -98,7 +98,7 @@ public class GlobalSpawnNpcKeyframe extends GlobalKeyframe {
         ));
     }
 
-    private void postAddToWorld(SequenceContext ctx, NPCEntity npc, Ref<EntityStore> ref, Store<EntityStore> store) {
+    private void postAddToWorld(SequenceContext ctx, NPCComponent npc, Ref<EntityStore> ref, Store<EntityStore> store) {
 
     }
 }

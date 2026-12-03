@@ -6,6 +6,7 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.camera.CameraKeyframeBuilder;
 import com.hypixel.hytale.server.core.modules.camera.CameraSequenceBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -208,10 +209,11 @@ public class CameraSequenceAsset extends PlayerSequenceAsset {
         if (world == null) return;
         for (SequenceKeyframe keyframe : keyframes) {
             if (!(keyframe instanceof GlobalKeyframe gFrame) || !gFrame.isEnabled()) continue;
-            world.scheduleAfter(
+            HytaleServer.get().getTaskRegistry().schedule(
                 () -> gFrame.run(ctx),
                 (long) (keyframe.getStartTimestamp(this.keyframes) * 1000000),
-                TimeUnit.MICROSECONDS
+                TimeUnit.MICROSECONDS,
+                ctx.world()
             );
         }
     }

@@ -127,7 +127,7 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
             seq.addKeyframe(newKeyframe);
         }
 
-        HytaleServer.SCHEDULED_EXECUTOR.execute(() -> {
+        HytaleServer.get().getTaskScheduler().execute(() -> {
             try {
                 seqStore.writeAssetToDisk(pack, Map.of(Path.of(seqName + ".json"), seq),
                         SingleplayerModule.isOwner(playerRef));

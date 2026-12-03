@@ -3,6 +3,7 @@ package net.lordimass.assets.keyframes;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.server.core.HytaleServer;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
@@ -38,10 +39,11 @@ public class DelayKeyframe extends GlobalAwaitedKeyframe {
     public void run(SequenceContext context, @Nullable Runnable onCompletion) {
         if (onCompletion == null) return;
 
-        context.world().scheduleAfter(
+        HytaleServer.get().getTaskRegistry().schedule(
             onCompletion,
             (long) (durationSeconds * 1000000),
-            TimeUnit.MICROSECONDS
+            TimeUnit.MICROSECONDS,
+            context.world()
         );
     }
 }
