@@ -77,19 +77,16 @@ public class SpawnParticleKeyframe extends GlobalKeyframe {
     @Getter private boolean relativeToPlayer;
 
     @Override
-    public void run(SequenceContext context, @Nullable Runnable onCompletion) {
-        var world = context.world();
-        var targetPlayers = new HashSet<PlayerRef>();
+    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
+        var world = ctx.world();
+        var relativityTargets = new HashSet<PlayerRef>();
 
-        if (relativeToPlayer && context.targetPlayer() != null) {
-            targetPlayers.add(context.targetPlayer());
-        } else if (relativeToPlayer) {
-            targetPlayers.addAll(world.getPlayerRefs());
-        }
+        if (relativeToPlayer && ctx.targetPlayer() != null) relativityTargets.add(ctx.targetPlayer());
+        else if (relativeToPlayer) relativityTargets.addAll(world.getPlayerRefs());
 
         var spawnLocations = new HashSet<Transform>();
         if (relativeToPlayer) {
-            for (PlayerRef targetPlayer : targetPlayers) {
+            for (PlayerRef targetPlayer : relativityTargets) {
                 var calculatedTargetTransform = targetTransform.clone();
                 var ref = targetPlayer.getReference();
                 if (ref == null) continue;
@@ -105,15 +102,23 @@ public class SpawnParticleKeyframe extends GlobalKeyframe {
             spawnLocations.add(targetTransform.clone());
         }
 
+        // Spawn location is not relative to player, so just spawn the one effect at the given location.
         if (spawnLocations.isEmpty()) spawnLocations.add(targetTransform);
 
         for (Transform spawnLocation : spawnLocations) {
             var pos = spawnLocation.getPosition();
             var rot = spawnLocation.getRotation();
-            var targetRefs = new ArrayList<Ref<EntityStore>>();
-            for (PlayerRef targetPlayer : targetPlayers.isEmpty() ? world.getPlayerRefs() : targetPlayers) {
-                targetRefs.add(targetPlayer.getReference());
-            }
+
+            var playbackTargets = new HashSet<PlayerRef>();
+            if (ctx.targetPlayer() != null) playbackTargets.add(ctx.targetPlayer());
+            else playbackTargets.addAll(world.getPlayerRefs());
+
+            var playbackTargetRefs = new ArrayList<Ref<EntityStore>>();
+            playbackTargets.forEach(playerRef -> {
+                var ref = playerRef.getReference();
+                if (ref == null || !ref.isValid()) return;
+                playbackTargetRefs.add(ref);
+            });
 
             ParticleUtil.spawnParticleEffect(
                 particleName,
@@ -122,7 +127,7 @@ public class SpawnParticleKeyframe extends GlobalKeyframe {
                 scale,
                 color,
                 null,
-                targetRefs,
+                playbackTargetRefs,
                 world.getEntityStore().getStore(),
                 maxDuration
             );
