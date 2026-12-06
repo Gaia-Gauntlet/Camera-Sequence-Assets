@@ -26,7 +26,7 @@ public class PlaySequenceKeyframe extends GlobalAwaitedKeyframe {
         .build();
 
     @Getter private String sequenceName;
-    @Getter private boolean global;
+    @Getter private boolean global = true;
 
     @Override
     public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
