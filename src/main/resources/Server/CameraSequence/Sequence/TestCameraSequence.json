@@ -2,7 +2,7 @@
   "Type": "Camera",
   "Keyframes": [
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "RelativeToPlayer": true,
       "Position": {
         "X": 4,
@@ -17,20 +17,11 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     },
     {
-      "Id": "Message",
-      "Message": "Test!"
-    },
-    {
-      "Id": "SpawnParticle",
-      "ParticleName": "MemoryUnlock",
-      "RelativeToPlayer": true
-    },
-    {
       "Id": "Delay",
       "Duration": 1
     },
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "RelativeToPlayer": true,
       "Position": {
         "X": 0,
@@ -46,7 +37,7 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     },
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "RelativeToPlayer": true,
       "Position": {
         "X": -4,
@@ -62,7 +53,7 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     },
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "RelativeToPlayer": true,
       "Easing": "BackIn",
       "Look": {
@@ -78,7 +69,7 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     },
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "RelativeToPlayer": true,
       "Position": {
         "X": 4,
@@ -93,7 +84,7 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     },
     {
-      "Id": "CameraFrame",
+      "Id": "Camera",
       "Look": {
         "Yaw": 180
       },
@@ -106,7 +97,7 @@
       "DepthOfFieldSettings": "TestDepthOfField"
     }
   ],
-  "BaseFov": 60,
+  "DisableVoice": true,
   "HideUi": true,
-  "DisableVoice": true
+  "BaseFov": 60
 }

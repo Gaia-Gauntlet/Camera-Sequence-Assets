@@ -8,11 +8,9 @@ import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 public abstract class SequenceKeyframe {
-    @Nonnull
-    public static CodecMapCodec<SequenceKeyframe> CODEC = new CodecMapCodec<>();
-
     @Nonnull public static final BuilderCodec<@NotNull SequenceKeyframe> ABSTRACT_CODEC = BuilderCodec
         .abstractBuilder(SequenceKeyframe.class)
         .appendInherited(new KeyedCodec<>("Title", Codec.STRING),
@@ -32,6 +30,13 @@ public abstract class SequenceKeyframe {
     @Getter String title;
     @Getter String notes;
 
+    public SequenceKeyframe() {}
+
+    public SequenceKeyframe(String title, String notes) {
+        this.title = title;
+        this.notes = notes;
+    }
+
     /**
      * Calculates how far through the sequence this frame should start playing.
      */
@@ -43,6 +48,8 @@ public abstract class SequenceKeyframe {
         }
         return time;
     }
+
+    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {}
 
     public double getDurationSeconds() {
         return 0;

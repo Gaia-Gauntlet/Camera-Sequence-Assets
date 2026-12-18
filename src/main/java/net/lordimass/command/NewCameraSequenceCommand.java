@@ -18,7 +18,8 @@ import com.hypixel.hytale.server.core.modules.singleplayer.SingleplayerModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import net.lordimass.assets.keyframes.CameraKeyframe;
+import net.lordimass.assets.keyframes.camera.CameraCameraKeyframe;
+import net.lordimass.assets.keyframes.camera.CameraKeyframe;
 import net.lordimass.assets.sequences.CameraSequenceAsset;
 import net.lordimass.assets.sequences.SequenceAsset;
 import net.lordimass.utils.PackUtils;
@@ -101,7 +102,9 @@ public class NewCameraSequenceCommand extends AbstractPlayerCommand {
 
         CameraSequenceAsset seq = new CameraSequenceAsset(
             seqName,
-            new CameraKeyframe.Keyframe(transform, null, null, null, null, null, null),
+            new CameraKeyframe[]{
+                new CameraCameraKeyframe(transform, null, null, null, null, null, null)
+            },
             fovArg.get(context),
             hideUiFlag.get(context),
             disableVoiceFlag.get(context)

@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import lombok.Getter;
+import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.sequences.SequenceAsset;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
@@ -49,7 +50,7 @@ public class TriggerSequenceEffect extends TriggerEffect {
 
         var sequenceAsset = SequenceAsset.getAssetMap().getAsset(sequenceKey);
         if (sequenceAsset == null) return;
-        if (global) sequenceAsset.play(world, null);
-        else sequenceAsset.play(world, playerRef);
+        if (global) sequenceAsset.play(new SequenceContext(world, null, null), null);
+        else sequenceAsset.play(new SequenceContext(world, playerRef, null));
     }
 }

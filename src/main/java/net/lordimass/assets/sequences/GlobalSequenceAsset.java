@@ -4,6 +4,9 @@ import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.Validators;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.Setter;
 import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
@@ -17,36 +20,34 @@ import java.util.List;
 
 public class GlobalSequenceAsset extends SequenceAsset {
 
-    @Nonnull public static final BuilderCodec<@NotNull GlobalSequenceAsset> CODEC =
-        BuilderCodec.builder(
-                GlobalSequenceAsset.class,
-                GlobalSequenceAsset::new,
-                SequenceAsset.ABSTRACT_CODEC
-            )
-            .appendInherited(new KeyedCodec<>("Keyframes", new ArrayCodec<>(GlobalKeyframe.CODEC, GlobalKeyframe[]::new)),
-                (asset, keyframes) -> asset.keyframes = keyframes != null ? keyframes : new SequenceKeyframe[0],
-                SequenceAsset::getKeyframes,
-                (a, b) -> a.keyframes = b.keyframes
-            )
-            .addValidator(Validators.nonNull())
-            .addValidator(Validators.nonEmptyArray())
-            .add()
-            .build();
+    @Nonnull public static final BuilderCodec<@NotNull GlobalSequenceAsset> CODEC = BuilderCodec.builder(
+            GlobalSequenceAsset.class,
+            GlobalSequenceAsset::new,
+            SequenceAsset.ABSTRACT_CODEC
+        )
+        .documentation("A sequence which affects the entire world")
+        .appendInherited(new KeyedCodec<>("Keyframes", new ArrayCodec<>(GlobalKeyframe.CODEC, GlobalKeyframe[]::new)),
+            (asset, keyframes) -> asset.keyframes = keyframes,
+            asset -> asset.keyframes,
+            (a, b) -> a.keyframes = b.keyframes
+        )
+        .addValidator(Validators.nonNull())
+        .add()
+        .build();
+
+    @Getter GlobalKeyframe[] keyframes;
 
     public GlobalSequenceAsset() {
         super();
     }
 
-    public GlobalSequenceAsset(String id, GlobalKeyframe initialKeyframe) {
-        super(id, initialKeyframe);
-    }
-
     public GlobalSequenceAsset(String id, GlobalKeyframe[] keyframes) {
-        super(id, keyframes);
+        super(id);
+        this.keyframes = keyframes;
     }
 
-    void play(@Nonnull SequenceContext context, @Nullable Runnable onComplete) {
-        var frames = new ArrayList<>(Arrays.asList((GlobalKeyframe[]) keyframes));
+    public void play(@Nonnull SequenceContext context, @Nullable Runnable onComplete) {
+        var frames = new ArrayList<>(Arrays.asList(keyframes));
         play0(context, onComplete, frames);
     }
 

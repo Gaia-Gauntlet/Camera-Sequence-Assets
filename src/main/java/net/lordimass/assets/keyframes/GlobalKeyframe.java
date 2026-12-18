@@ -10,7 +10,7 @@ import javax.annotation.Nullable;
 
 public abstract class GlobalKeyframe extends SequenceKeyframe {
 
-    public static CodecMapCodec<SequenceKeyframe> CODEC = new CodecMapCodec<>();
+    public static CodecMapCodec<GlobalKeyframe> CODEC = new CodecMapCodec<>();
 
     public static BuilderCodec<GlobalKeyframe> ABSTRACT_CODEC = BuilderCodec
         .abstractBuilder(GlobalKeyframe.class, SequenceKeyframe.ABSTRACT_CODEC)

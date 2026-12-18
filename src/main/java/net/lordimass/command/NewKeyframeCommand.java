@@ -17,8 +17,7 @@ import com.hypixel.hytale.server.core.modules.singleplayer.SingleplayerModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import net.lordimass.assets.keyframes.CameraKeyframe;
-import net.lordimass.assets.keyframes.CameraKeyframe.Keyframe;
+import net.lordimass.assets.keyframes.camera.CameraCameraKeyframe;
 import net.lordimass.assets.sequences.CameraSequenceAsset;
 import net.lordimass.assets.DepthOfFieldSettingsAsset;
 import net.lordimass.assets.sequences.SequenceAsset;
@@ -115,7 +114,7 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
 
         var transform = TransformUtils.getEyeTransform(ref, store);
         var frame = keyFrameArg.get(context);
-        var newKeyframe = new Keyframe(transform, title, notes, duration, easing, fov, dof);
+        var newKeyframe = new CameraCameraKeyframe(transform, title, notes, duration, easing, fov, dof);
         if (frame != null) {
             var frames = seq.getKeyframes();
             if (frame >= frames.length || frame < 0) {

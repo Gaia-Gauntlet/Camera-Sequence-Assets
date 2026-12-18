@@ -13,10 +13,12 @@ import com.hypixel.hytale.server.core.command.system.basecommands.AbstractTarget
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
 import net.lordimass.assets.sequences.SequenceAsset;
 
 import java.awt.*;
+import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -25,7 +27,6 @@ public class SequenceCommand extends AbstractTargetPlayerCommand {
         new AssetArgumentType<>("SequenceAsset", SequenceAsset.class,
             "Sequence Asset"));
     final OptionalArg<Integer> keyFrameArg = withOptionalArg("Keyframe", "Keyframe to jump to", ArgTypes.INTEGER);;
-    final FlagArg globalArg = withFlagArg("Global", "Whether to play this sequence globally, or just to the target player.");
 
     public SequenceCommand() {
         super("sequence", "Play back a camera sequence asset.");
@@ -40,42 +41,41 @@ public class SequenceCommand extends AbstractTargetPlayerCommand {
             @Nonnull Ref<EntityStore> ref, @Nonnull PlayerRef playerRef,
             @Nonnull World world, @Nonnull Store<EntityStore> store) {
 
-        var originalSeq = sequenceArg.get(commandContext);
-        if (originalSeq == null) {
+        var seq = sequenceArg.get(commandContext);
+        if (seq == null) {
             commandContext.sendMessage(
                     Message.raw("Couldn't find sequence '" + sequenceArg.get(commandContext).getId() + "'")
                             .color(Color.RED));
             return;
         }
-        var seq = originalSeq.clone();
+//        var seq = originalSeq.clone();
 
-        var frame = keyFrameArg.get(commandContext);
+//        var frame = keyFrameArg.get(commandContext);
 
-        Runnable onComplete = () -> {
-            commandContext.sendMessage(Message.raw("Sequence completed").color(Color.GREEN));
-        };
+//        Runnable onComplete = () -> {
+//            commandContext.sendMessage(Message.raw("Sequence completed").color(Color.GREEN));
+//        };
 
-        if (frame != null) { // play from the single frame instead
-            var frames = seq.getKeyframes();
-            if (frame < 0 || frame >= frames.length) {
-                commandContext.sendMessage(
-                        Message.raw("Frame " + frame + " is out of range! Max is " + frames.length));
-                return;
-            }
+//        if (frame != null) { // play from the single frame instead
+//            var frames = seq.getKeyframes();
+//            if (frame < 0 || frame >= frames.length) {
+//                commandContext.sendMessage(
+//                        Message.raw("Frame " + frame + " is out of range! Max is " + frames.length));
+//                return;
+//            }
+//
+//            SequenceKeyframe[] reorderedFrames = new SequenceKeyframe[frames.length - frame];
+//            System.arraycopy(frames, frame, reorderedFrames, 0, reorderedFrames.length);
+//            seq.setKeyframes(reorderedFrames);
+//
+//            commandContext.sendMessage(
+//                    Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' from frame " + frame + " to player."));
+//            return;
+//        } else {
+//            commandContext.sendMessage(
+//                Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' to player."));
+//        }
 
-            SequenceKeyframe[] reorderedFrames = new SequenceKeyframe[frames.length - frame];
-            System.arraycopy(frames, frame, reorderedFrames, 0, reorderedFrames.length);
-            seq.setKeyframes(reorderedFrames);
-
-            commandContext.sendMessage(
-                    Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' from frame " + frame + " to player."));
-            return;
-        } else {
-            commandContext.sendMessage(
-                Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' to player."));
-        }
-
-        if (!globalArg.get(commandContext)) seq.play(world, playerRef, onComplete);
-        else seq.play(world, null, onComplete);
+        seq.play(new SequenceContext(world, playerRef));
     }
 }
