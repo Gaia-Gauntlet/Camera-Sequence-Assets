@@ -15,6 +15,14 @@ public abstract class CameraSequenceKeyframe extends SequenceKeyframe {
             "sequence keyframe's \"run\" method is never called.")
         .build();
 
+    public CameraSequenceKeyframe() {
+        super();
+    }
+
+    public CameraSequenceKeyframe(String notes) {
+        super(notes);
+    }
+
     @Override
     public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {}
 }

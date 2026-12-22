@@ -1,0 +1,21 @@
+{
+  "Type": "Player",
+  "Keyframes": [
+    {
+      "Id": "SoundEvent",
+      "SoundEvent": "SFX_Deployable_Totem_Heal_Spawn"
+    },
+    {
+      "Id": "SpawnParticle",
+      "RelativeToPlayer": true,
+      "TargetTransform": {
+        "Y": 5
+      },
+      "ParticleName": "Effect_Crown_Gold",
+      "MaxDuration": 5,
+      "Scale": 2
+    }
+  ],
+  "DisableVoice": true,
+  "HideUi": true
+}

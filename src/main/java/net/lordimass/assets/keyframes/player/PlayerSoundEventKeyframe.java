@@ -71,8 +71,8 @@ public class PlayerSoundEventKeyframe extends PlayerSequenceKeyframe {
     @Getter private String soundEventKey;
     @Getter private SoundCategory soundCategory = SoundCategory.SFX;
     @Getter @Nullable private Vector3d position;
-    @Getter private float volumeModifier;
-    @Getter private float pitchModifier;
+    @Getter private float volumeModifier = 1f;
+    @Getter private float pitchModifier = 1f;
     @Getter private boolean relativeToPlayer;
 
     @Override
@@ -101,8 +101,9 @@ public class PlayerSoundEventKeyframe extends PlayerSequenceKeyframe {
             ));
             return;
         }
-        SoundUtil.playSoundEvent2dToPlayer(
+        SoundUtil.playLocalPlayerSoundEvent(
             playerRef,
+            soundEventIndex,
             soundEventIndex,
             soundCategory,
             volumeModifier,

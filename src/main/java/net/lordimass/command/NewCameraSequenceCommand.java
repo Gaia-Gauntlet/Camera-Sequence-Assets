@@ -103,7 +103,7 @@ public class NewCameraSequenceCommand extends AbstractPlayerCommand {
         CameraSequenceAsset seq = new CameraSequenceAsset(
             seqName,
             new CameraKeyframe[]{
-                new CameraCameraKeyframe(transform, null, null, null, null, null, null)
+                new CameraCameraKeyframe(transform, null, null, null, null, null)
             },
             fovArg.get(context),
             hideUiFlag.get(context),

@@ -31,7 +31,7 @@ import java.util.Map;
 public class NewKeyframeCommand extends AbstractPlayerCommand {
     final RequiredArg<SequenceAsset> sequenceArg;
     final OptionalArg<String> titleArg;
-    final OptionalArg<String> notesArg;
+    final OptionalArg<String> commentsArg;
     final OptionalArg<Float> durationArg;
     final OptionalArg<EasingType> easingArg;
     final OptionalArg<Float> fovArg;
@@ -50,8 +50,8 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
             "title", "A human readable title to give the keyframe.",
             ArgTypes.STRING
         );
-        this.notesArg = withOptionalArg(
-            "notes", "Human readable notes to attack to the keyframe.",
+        this.commentsArg = withOptionalArg(
+            "comments", "Human readable notes to attack to the keyframe.",
             ArgTypes.STRING
         );
         this.durationArg = withOptionalArg(
@@ -105,8 +105,7 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
             return;
         }
 
-        var title = titleArg.get(context);
-        var notes = notesArg.get(context);
+        var comments = commentsArg.get(context);
         var duration = durationArg.get(context);
         var easing = easingArg.get(context);
         var fov = fovArg.get(context);
@@ -114,7 +113,7 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
 
         var transform = TransformUtils.getEyeTransform(ref, store);
         var frame = keyFrameArg.get(context);
-        var newKeyframe = new CameraCameraKeyframe(transform, title, notes, duration, easing, fov, dof);
+        var newKeyframe = new CameraCameraKeyframe(transform, comments, duration, easing, fov, dof);
         if (frame != null) {
             var frames = seq.getKeyframes();
             if (frame >= frames.length || frame < 0) {

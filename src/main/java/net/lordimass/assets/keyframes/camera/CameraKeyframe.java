@@ -76,14 +76,13 @@ public abstract class CameraKeyframe extends CameraSequenceKeyframe {
 
     public CameraKeyframe(
         @Nonnull Transform transform,
-        @Nullable String title,
-        @Nullable String notes,
+        @Nullable String commments,
         @Nullable Float duration,
         @Nullable EasingType easing,
         @Nullable Float fov,
         @Nullable DepthOfFieldSettingsAsset dof
     ) {
-        super(title, notes);
+        super(commments);
         this.position = transform.getPosition();
         this.relativeToPlayer = false;
         this.durationSeconds = duration != null ? duration : 3;

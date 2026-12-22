@@ -31,14 +31,13 @@ public class CameraCameraKeyframe extends CameraKeyframe {
 
     public CameraCameraKeyframe(
         @Nonnull Transform transform,
-        @Nullable String title,
-        @Nullable String notes,
+        @Nullable String comments,
         @Nullable Float duration,
         @Nullable EasingType easing,
         @Nullable Float fov,
         @Nullable DepthOfFieldSettingsAsset dof
     ) {
-        super(transform, title, notes, duration, easing, fov, dof);
+        super(transform, comments, duration, easing, fov, dof);
         this.look = transform.getRotation();
     }
 
