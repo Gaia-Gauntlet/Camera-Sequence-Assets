@@ -49,7 +49,11 @@ public abstract class SequenceKeyframe {
         return time;
     }
 
-    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {}
+    public abstract void run(SequenceContext ctx, @Nullable Runnable onCompletion);
+
+    public void run(SequenceContext ctx) {
+        run(ctx, null);
+    }
 
     public double getDurationSeconds() {
         return 0;

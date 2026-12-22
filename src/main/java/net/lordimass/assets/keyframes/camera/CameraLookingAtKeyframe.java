@@ -20,8 +20,7 @@ public class CameraLookingAtKeyframe extends CameraKeyframe {
         .add()
         .build();
 
-    @Getter
-    private Vector3d lookAtPoint;
+    @Getter private Vector3d lookAtPoint;
 
     protected CameraLookingAtKeyframe() {
     }

@@ -10,6 +10,7 @@ import com.hypixel.hytale.protocol.EasingType;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 
@@ -36,6 +37,29 @@ public class TransformUtils {
 
         transform.setRotation(rot);
         return transform;
+    }
+
+    public static Transform getTransformRelativeToPlayer(Transform transform, PlayerRef playerRef) {
+        var calculatedTransform = transform.clone();
+        var ref = playerRef.getReference();
+        if (ref == null || !ref.isValid()) return calculatedTransform;
+        var store = ref.getStore();
+        var playerTransformComp = store.getComponent(ref, TransformComponent.getComponentType());
+        if (playerTransformComp == null) return calculatedTransform;
+        calculatedTransform.getPosition().add(playerTransformComp.getPosition());
+        calculatedTransform.getRotation().add(playerTransformComp.getRotation());
+        return calculatedTransform;
+    }
+
+    public static Transform getTransformRelativeToPlayerEyes(Transform transform, PlayerRef playerRef) {
+        var calculatedTransform = transform.clone();
+        var ref = playerRef.getReference();
+        if (ref == null || !ref.isValid()) return calculatedTransform;
+        var store = ref.getStore();
+        var eyeTransform = getEyeTransform(ref, store);
+        calculatedTransform.getPosition().add(eyeTransform.getPosition());
+        calculatedTransform.getRotation().add(eyeTransform.getRotation());
+        return calculatedTransform;
     }
 
     public static double interpolate(double start, double end, double t) {
