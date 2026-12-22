@@ -14,6 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import lombok.Getter;
 import net.lordimass.assets.keyframes.SequenceContext;
+import net.lordimass.utils.TransformUtils;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
@@ -58,15 +59,21 @@ public class PlayerSoundEventKeyframe extends PlayerSequenceKeyframe {
             (a, b) -> a.pitchModifier = b.pitchModifier)
         .documentation("Pitch modifier (linear pitch)")
         .add()
+        .appendInherited(new KeyedCodec<>("RelativeToPlayer", Codec.BOOLEAN),
+            (c, v) -> c.relativeToPlayer = v,
+            c -> c.relativeToPlayer,
+            (a, b) -> a.relativeToPlayer = b.relativeToPlayer)
+        .documentation("Whether the sound position should be relative to the player position. " +
+            "Only takes effect if 'Position' is set.")
+        .add()
         .build();
-
-    // TODO: Add option for play sound position relative to player
 
     @Getter private String soundEventKey;
     @Getter private SoundCategory soundCategory = SoundCategory.SFX;
     @Getter @Nullable private Vector3d position;
     @Getter private float volumeModifier;
     @Getter private float pitchModifier;
+    @Getter private boolean relativeToPlayer;
 
     @Override
     public void runInternal(SequenceContext ctx) {
@@ -81,11 +88,14 @@ public class PlayerSoundEventKeyframe extends PlayerSequenceKeyframe {
         if (position != null && ref != null && ref.isValid()) {
             // Playing positional sound. Ignore max distance due to known bugs and send packet
             // directly to the player.
+            var calculatedPosition = relativeToPlayer
+                ? TransformUtils.getPositionRelativeToPlayer(position, playerRef)
+                : position;
             playerRef.getPacketHandler().write(new PlaySoundEvent3D(
                 soundEventIndex,
                 soundCategory,
                 null,
-                new Position(position.x, position.y, position.z),
+                new Position(calculatedPosition.x, calculatedPosition.y, calculatedPosition.z),
                 volumeModifier,
                 pitchModifier
             ));

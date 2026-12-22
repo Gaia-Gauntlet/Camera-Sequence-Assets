@@ -39,8 +39,8 @@ public class TransformUtils {
         return transform;
     }
 
-    public static Transform getTransformRelativeToPlayer(Transform transform, PlayerRef playerRef) {
-        var calculatedTransform = transform.clone();
+    public static Transform getTransformRelativeToPlayer(Transform transformOffset, PlayerRef playerRef) {
+        var calculatedTransform = transformOffset.clone();
         var ref = playerRef.getReference();
         if (ref == null || !ref.isValid()) return calculatedTransform;
         var store = ref.getStore();
@@ -51,8 +51,19 @@ public class TransformUtils {
         return calculatedTransform;
     }
 
-    public static Transform getTransformRelativeToPlayerEyes(Transform transform, PlayerRef playerRef) {
-        var calculatedTransform = transform.clone();
+    public static Vector3d getPositionRelativeToPlayer(Vector3d position, PlayerRef playerRef) {
+        var calculatedPosition = new Vector3d(position);
+        var ref = playerRef.getReference();
+        if (ref == null || !ref.isValid()) return calculatedPosition;
+        var store = ref.getStore();
+        var playerTransformComp = store.getComponent(ref, TransformComponent.getComponentType());
+        if (playerTransformComp == null) return calculatedPosition;
+        calculatedPosition.add(playerTransformComp.getPosition());
+        return calculatedPosition;
+    }
+
+    public static Transform getTransformRelativeToPlayerEyes(Transform transformOffset, PlayerRef playerRef) {
+        var calculatedTransform = transformOffset.clone();
         var ref = playerRef.getReference();
         if (ref == null || !ref.isValid()) return calculatedTransform;
         var store = ref.getStore();
