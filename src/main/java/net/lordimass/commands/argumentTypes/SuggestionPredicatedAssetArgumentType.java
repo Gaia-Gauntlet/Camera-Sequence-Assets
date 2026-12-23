@@ -7,6 +7,7 @@ import com.hypixel.hytale.server.core.command.system.arguments.types.AssetArgume
 import com.hypixel.hytale.server.core.command.system.suggestion.SuggestionResult;
 import com.hypixel.hytale.server.core.command.system.suggestion.SuggestionUtil;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import lombok.NonNull;
 
 import javax.annotation.Nonnull;
 import java.util.List;
@@ -19,7 +20,7 @@ public class SuggestionPredicatedAssetArgumentType<DataType extends JsonAssetWit
         String name,
         Class<DataType> type,
         @Nonnull String argumentUsage,
-        Predicate<DataType> predicate
+        @NonNull Predicate<DataType> predicate
     ) {
         super(name, type, argumentUsage);
         this.predicate = predicate;

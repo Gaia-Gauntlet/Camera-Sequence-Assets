@@ -1,13 +1,13 @@
-package net.lordimass.assets.keyframes.sequence;
+package net.lordimass.assets.keyframes.parallel;
 
 import lombok.Getter;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.sequences.SequenceAsset;
 import org.jspecify.annotations.Nullable;
 
-public class CollectionPlaySequenceKeyframe extends CollectionSequenceKeyframe {
-//    public static final BuilderCodec<@NonNull CollectionPlaySequenceKeyframe> CODEC = BuilderCodec
-//        .builder(CollectionPlaySequenceKeyframe.class, CollectionPlaySequenceKeyframe::new, GlobalAwaitedKeyframe.ABSTRACT_CODEC)
+public class ParallelPlaySequenceKeyframe extends ParallelSequenceKeyframe {
+//    public static final BuilderCodec<@NonNull ParallelPlaySequenceKeyframe> CODEC = BuilderCodec
+//        .builder(ParallelPlaySequenceKeyframe.class, ParallelPlaySequenceKeyframe::new, GlobalAwaitedKeyframe.ABSTRACT_CODEC)
 //        .appendInherited(new KeyedCodec<>("Sequence", SequenceAsset.CHILD_ASSET_CODEC),
 //            (c, v) -> c.sequenceName = v,
 //            c -> c.sequenceName,

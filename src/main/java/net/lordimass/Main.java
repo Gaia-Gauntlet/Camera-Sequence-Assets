@@ -84,7 +84,7 @@ public class Main extends JavaPlugin {
 //        GlobalKeyframe.CODEC.register("SpawnNpc", GlobalSpawnNpcKeyframe.class, GlobalSpawnNpcKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("RemoveNPC", GlobalRemoveNpcKeyframe.class, GlobalRemoveNpcKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("TransformNpc", GlobalTransformNpcKeyframe.class, GlobalTransformNpcKeyframe.CODEC);
-//        GlobalKeyframe.CODEC.register("PlaySequence", CollectionPlaySequenceKeyframe.class, CollectionPlaySequenceKeyframe.CODEC);
+//        GlobalKeyframe.CODEC.register("PlaySequence", ParallelPlaySequenceKeyframe.class, ParallelPlaySequenceKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("NpcAnimation", GlobalNpcAnimationKeyframe.class, GlobalNpcAnimationKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("TeleportPlayer", PlayerTeleportKeyframe.class, PlayerTeleportKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("TeleportPlayerHistory", PlayerTeleportHistoryKeyframe.class, PlayerTeleportHistoryKeyframe.CODEC);
@@ -96,7 +96,7 @@ public class Main extends JavaPlugin {
 
 //        SequenceKeyframe.CODEC.register("Message", PlayerMessageKeyframe.class, PlayerMessageKeyframe.CODEC);
 //        SequenceKeyframe.CODEC.register("SoundEvent", PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe.CODEC);
-//        SequenceKeyframe.CODEC.register("PlaySequence", CollectionPlaySequenceKeyframe.class, CollectionPlaySequenceKeyframe.CODEC);
+//        SequenceKeyframe.CODEC.register("PlaySequence", ParallelPlaySequenceKeyframe.class, ParallelPlaySequenceKeyframe.CODEC);
 //        SequenceKeyframe.CODEC.register("SpawnNpc", GlobalSpawnNpcKeyframe.class, GlobalSpawnNpcKeyframe.CODEC);
 //        SequenceKeyframe.CODEC.register("RemoveNPC", GlobalRemoveNpcKeyframe.class, GlobalRemoveNpcKeyframe.CODEC);
 //        SequenceKeyframe.CODEC.register("TransformNpc", GlobalTransformNpcKeyframe.class, GlobalTransformNpcKeyframe.CODEC);

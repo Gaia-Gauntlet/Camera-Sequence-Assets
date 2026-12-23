@@ -4,22 +4,23 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
+import com.hypixel.hytale.codec.schema.SchemaContext;
+import com.hypixel.hytale.codec.schema.config.Schema;
+import com.hypixel.hytale.codec.validation.ValidationResults;
+import com.hypixel.hytale.codec.validation.Validator;
 import com.hypixel.hytale.codec.validation.Validators;
-import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.CameraSequenceFlags;
 import com.hypixel.hytale.server.core.modules.camera.CameraKeyframeBuilder;
 import com.hypixel.hytale.server.core.modules.camera.CameraSequenceBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import lombok.Getter;
-import net.lordimass.assets.keyframes.SequenceKeyframe;
+import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.camera.CameraCameraKeyframe;
 import net.lordimass.assets.keyframes.camera.CameraKeyframe;
-import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.camera.CameraLookingAtKeyframe;
 import net.lordimass.assets.keyframes.camera.CameraSequenceKeyframe;
 import net.lordimass.utils.VoiceUtils;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3d;
 import org.jspecify.annotations.NonNull;
 
 import javax.annotation.Nonnull;
@@ -33,7 +34,6 @@ import static net.lordimass.utils.UiUtils.hideUI;
 import static net.lordimass.utils.UiUtils.showUI;
 
 public class CameraSequenceAsset extends SequenceAsset {
-
     @Nonnull
     public static final BuilderCodec<@NotNull CameraSequenceAsset> CODEC = BuilderCodec.builder(
             CameraSequenceAsset.class,
@@ -81,6 +81,17 @@ public class CameraSequenceAsset extends SequenceAsset {
             (a, b) -> a.returnToGameplayCameraOnEnd = b.returnToGameplayCameraOnEnd)
         .add()
         .build();
+
+    public static Validator<String> VALIDATOR = new Validator<>() {
+        @Override
+        public void accept(String s, ValidationResults results) {
+            var seq = SequenceAsset.getAssetMap().getAsset(s);
+            if (!(seq instanceof CameraSequenceAsset)) results
+                .fail("Must be a Camera sequence!");
+        }
+        @Override
+        public void updateSchema(SchemaContext context, Schema target) {}
+    };
 
     @Getter private CameraSequenceKeyframe[] keyframes = new CameraSequenceKeyframe[0];
 
