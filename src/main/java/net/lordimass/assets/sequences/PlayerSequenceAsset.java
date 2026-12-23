@@ -1,41 +1,48 @@
 package net.lordimass.assets.sequences;
 
+import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
+import com.hypixel.hytale.codec.validation.Validators;
+import lombok.Getter;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
+import net.lordimass.assets.keyframes.player.PlayerKeyframe;
+import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-public abstract class PlayerSequenceAsset extends SequenceAsset {
-
-    public static final BuilderCodec<PlayerSequenceAsset> CODEC = BuilderCodec.abstractBuilder(
-            PlayerSequenceAsset.class, SequenceAsset.ABSTRACT_CODEC)
+public class PlayerSequenceAsset extends CSASequenceAsset {
+    @Nonnull
+    public static final BuilderCodec<@NotNull PlayerSequenceAsset> CODEC = BuilderCodec.builder(
+            PlayerSequenceAsset.class,
+            PlayerSequenceAsset::new,
+            CSASequenceAsset.ABSTRACT_CODEC
+        )
+        .documentation("A sequence which affects only the player it is played to")
+        .appendInherited(new KeyedCodec<>("Keyframes", new ArrayCodec<>(PlayerKeyframe.CODEC, PlayerKeyframe[]::new)),
+            (asset, keyframes) -> asset.keyframes = keyframes,
+            asset -> asset.keyframes,
+            (a, b) -> a.keyframes = b.keyframes
+        )
+        .addValidator(Validators.nonNull())
+        .add()
         .build();
 
-    public PlayerSequenceAsset() {
-        super();
+    @Getter private PlayerKeyframe[] keyframes;
+
+    @Override
+    public void play(SequenceContext ctx, @Nullable Runnable onComplete) {
+        List<SequenceKeyframe> frames = new ArrayList<>(Arrays.asList(keyframes));
+        playRecursive(ctx, onComplete, frames);
     }
 
-    public PlayerSequenceAsset(String id, SequenceKeyframe initialKeyframe) {
-        super(id, initialKeyframe);
-    }
-
-    public PlayerSequenceAsset(String id, SequenceKeyframe[] keyframes) {
-        super(id, keyframes);
-    }
-
-    abstract void play(@Nonnull SequenceContext ctx, @Nonnull PlayerRef playerRef, @Nullable Runnable onComplete);
-
-    public void play(@Nonnull SequenceContext ctx, @Nonnull World world, @Nullable Runnable onComplete) {
-        var players = new java.util.ArrayList<>(world.getPlayerRefs());
-        if (players.isEmpty()) return;
-        // Only give the onComplete to the first one, to prevent triggering the onComplete multiple times.
-        play(ctx, players.removeFirst(), onComplete);
-        for (PlayerRef playerRef : players) {
-            play(ctx, playerRef, null);
-        }
+    @Override
+    public SequenceAsset clone() {
+        return null;
     }
 }

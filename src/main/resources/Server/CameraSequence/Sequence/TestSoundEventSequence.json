@@ -1,31 +1,22 @@
 {
-  "Type": "Camera",
+  "Type": "Player",
   "Keyframes": [
-    {
-      "Id": "CameraFrame",
-      "RelativeToPlayer": false,
-      "Position": {
-        "X": 88,
-        "Y": 125,
-        "Z": 234
-      },
-      "Easing": "Linear",
-      "Look": {
-        "Pitch": -15,
-        "Yaw": 180
-      },
-      "Duration": 0,
-      "DepthOfFieldSettings": "TestDepthOfField"
-    },
     {
       "Id": "SoundEvent",
       "SoundEvent": "SFX_Deployable_Totem_Heal_Spawn"
     },
     {
-      "Id": "Delay",
-      "Duration": 1
+      "Id": "SpawnParticle",
+      "RelativeToPlayer": true,
+      "TargetTransform": {
+        "Y": 5
+      },
+      "ParticleName": "Effect_Crown_Gold",
+      "MaxDuration": 5,
+      "Scale": 2
     }
   ],
   "DisableVoice": true,
-  "HideUi": true
+  "HideUi": true,
+  "Important": false
 }

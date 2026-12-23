@@ -4,6 +4,7 @@ import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import lombok.Getter;
+import net.lordimass.assets.keyframes.global.GlobalKeyframe;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;

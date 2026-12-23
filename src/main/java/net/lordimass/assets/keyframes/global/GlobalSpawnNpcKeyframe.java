@@ -1,4 +1,4 @@
-package net.lordimass.assets.keyframes;
+package net.lordimass.assets.keyframes.global;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.npc.NPCPlugin;
 import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.validators.NPCRoleValidator;
 import lombok.Getter;
+import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.components.NpcSelector;
 import net.lordimass.components.SequenceEntityComponent;
 import net.lordimass.components.SequenceEphemeral;
@@ -72,7 +73,7 @@ public class GlobalSpawnNpcKeyframe extends GlobalKeyframe {
     @Getter private boolean frozen;
 
     @Override
-    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
+    public void runInternal(SequenceContext ctx) {
         var npcPlugin = NPCPlugin.get();
         World world = ctx.world();
         var store = world.getEntityStore().getStore();
@@ -85,8 +86,6 @@ public class GlobalSpawnNpcKeyframe extends GlobalKeyframe {
             (NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store1) -> preAddToWorld(ctx, npc, holder, store1),
             (NPCComponent npc, Ref<EntityStore> ref, Store<EntityStore> store1) -> postAddToWorld(ctx, npc, ref, store1)
         );
-
-        if (onCompletion != null) onCompletion.run();
     }
 
     private void preAddToWorld(SequenceContext ctx, NPCComponent npc, Holder<EntityStore> holder, Store<EntityStore> store) {
@@ -99,6 +98,6 @@ public class GlobalSpawnNpcKeyframe extends GlobalKeyframe {
     }
 
     private void postAddToWorld(SequenceContext ctx, NPCComponent npc, Ref<EntityStore> ref, Store<EntityStore> store) {
-
+        // Don't need to do anything here currently.
     }
 }

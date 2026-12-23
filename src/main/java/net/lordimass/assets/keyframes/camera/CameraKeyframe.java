@@ -1,10 +1,8 @@
-package net.lordimass.assets.keyframes;
+package net.lordimass.assets.keyframes.camera;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.codec.codecs.EnumCodec;
-import com.hypixel.hytale.codec.lookup.CodecMapCodec;
 import com.hypixel.hytale.codec.validation.Validators;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Transform;
@@ -20,11 +18,9 @@ import javax.annotation.Nullable;
 
 import static net.lordimass.utils.TransformUtils.EASING_CODEC;
 
-public abstract class CameraKeyframe extends SequenceKeyframe {
-    public static CodecMapCodec<SequenceKeyframe> CODEC = new CodecMapCodec<>();
-
+public abstract class CameraKeyframe extends CameraSequenceKeyframe {
     @Nonnull public static final BuilderCodec<@NotNull CameraKeyframe> ABSTRACT_CODEC = BuilderCodec
-        .abstractBuilder(CameraKeyframe.class, SequenceKeyframe.ABSTRACT_CODEC)
+        .abstractBuilder(CameraKeyframe.class, CameraSequenceKeyframe.ABSTRACT_CODEC)
         .appendInherited(new KeyedCodec<>("Position", Vector3dUtil.CODEC),
             (keyframe, position) -> keyframe.position = position,
             CameraKeyframe::getPosition,
@@ -70,27 +66,25 @@ public abstract class CameraKeyframe extends SequenceKeyframe {
         .build();
 
     @Getter private Vector3d position;
-    @Getter private double durationSeconds;
+    @Getter private double durationSeconds = 3;
     @Getter private EasingType easing = EasingType.Linear;
     @Getter private Float fov = 70f;
-    @Getter private boolean relativeToPlayer;
+    @Getter private boolean relativeToPlayer = false;
     private String depthOfFieldSettingsAsset;
 
     public CameraKeyframe() {}
 
     public CameraKeyframe(
         @Nonnull Transform transform,
-        @Nullable String title,
-        @Nullable String notes,
+        @Nullable String commments,
         @Nullable Float duration,
         @Nullable EasingType easing,
         @Nullable Float fov,
         @Nullable DepthOfFieldSettingsAsset dof
     ) {
+        super(commments);
         this.position = transform.getPosition();
-        relativeToPlayer = false;
-        this.title = title;
-        this.notes = notes;
+        this.relativeToPlayer = false;
         this.durationSeconds = duration != null ? duration : 3;
         this.easing = easing != null ? easing : EasingType.Linear;
         this.fov = fov != null ? fov : 70f;
@@ -100,58 +94,5 @@ public abstract class CameraKeyframe extends SequenceKeyframe {
     public DepthOfFieldSettingsAsset getDepthOfFieldSettingsAsset() {
         if (this.depthOfFieldSettingsAsset == null) return null;
         return DepthOfFieldSettingsAsset.getAssetMap().getAsset(this.depthOfFieldSettingsAsset);
-    }
-
-    public static class Keyframe extends CameraKeyframe {
-        public static final BuilderCodec<@NotNull Keyframe> CODEC = BuilderCodec
-            .builder(Keyframe.class, Keyframe::new, CameraKeyframe.ABSTRACT_CODEC)
-            .append(new KeyedCodec<>("Look", Rotation3f.CODEC),
-                (keyframe, look) -> keyframe.look = look,
-                Keyframe::getLook
-            )
-            .addValidator(Validators.nonNull())
-            .add()
-            .build();
-
-        @Getter private Rotation3f look;
-
-        protected Keyframe() {}
-
-        public Keyframe(
-            @Nonnull Transform transform,
-            @Nullable String title,
-            @Nullable String notes,
-            @Nullable Float duration,
-            @Nullable EasingType easing,
-            @Nullable Float fov,
-            @Nullable DepthOfFieldSettingsAsset dof
-        ) {
-            super(transform, title, notes, duration, easing, fov, dof);
-            this.look = transform.getRotation();
-        }
-
-        public Rotation3f getLookRadians() {
-            return new Rotation3f(
-                (float) (Math.toRadians(look.x)),
-                (float) (Math.toRadians(look.y)),
-                (float) (Math.toRadians(look.z))
-            );
-        }
-    }
-
-    public static class KeyframeLookingAt extends CameraKeyframe {
-        public static final BuilderCodec<@NotNull KeyframeLookingAt> CODEC = BuilderCodec
-            .builder(KeyframeLookingAt.class, KeyframeLookingAt::new, CameraKeyframe.ABSTRACT_CODEC)
-            .append(new KeyedCodec<>("LookAtPoint", Vector3dUtil.CODEC),
-                (keyframe, lookAtPoint) -> keyframe.lookAtPoint = lookAtPoint,
-                KeyframeLookingAt::getLookAtPoint
-            )
-            .addValidator(Validators.nonNull())
-            .add()
-            .build();
-
-        @Getter private Vector3d lookAtPoint;
-
-        protected KeyframeLookingAt() {}
     }
 }

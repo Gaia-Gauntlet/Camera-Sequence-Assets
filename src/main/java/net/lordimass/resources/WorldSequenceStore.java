@@ -19,6 +19,8 @@ import java.util.UUID;
 // This isn't actually used right now but theoretically keeps track of all currently running
 // sequences in a world.
 
+// TODO: Properly reimplement this so that it can clean up sequences on server reboot
+
 public class WorldSequenceStore implements Resource<EntityStore> {
     public static final String ID = "WorldSequenceStore";
     @Getter @Setter private static ResourceType<EntityStore, WorldSequenceStore> resourceType;

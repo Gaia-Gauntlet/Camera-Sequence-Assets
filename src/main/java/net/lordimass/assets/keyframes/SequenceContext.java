@@ -12,6 +12,11 @@ public record SequenceContext(
     @Nullable PlayerRef targetPlayer,
     UUID sequenceId
 ) {
+
+    public SequenceContext(World world, PlayerRef playerRef) {
+        this(world, playerRef, UUID.randomUUID());
+    }
+
     public SequenceContext(World world, PlayerRef targetPlayer, UUID sequenceId) {
         this.world = world;
         this.targetPlayer = targetPlayer;
