@@ -33,7 +33,7 @@ public class RemoveKeyframeCommand extends AbstractPlayerCommand {
     );
 
     public RemoveKeyframeCommand() {
-        super("keyframe", "Permanently delete a keyframe from an existing camera sequence");
+        super("removekeyframe", "Permanently delete a keyframe from an existing camera sequence");
     }
 
     @Override
@@ -47,15 +47,15 @@ public class RemoveKeyframeCommand extends AbstractPlayerCommand {
         var uncheckedSeq = sequenceArg.get(context);
 
         if (uncheckedSeq == null) {
-            context.sendMessage(
-                Message.raw("Couldn't find camera sequence '" + sequenceArg.get(context) + "'")
-                    .color(Color.RED));
+            context.sendMessage(Message
+                .raw("Couldn't find camera sequence '" + sequenceArg.get(context) + "'")
+                .color(Color.RED));
             return;
         }
         if (!(uncheckedSeq instanceof CameraSequenceAsset seq)) {
-            context.sendMessage(
-                Message.raw("Sequence '" + sequenceArg.get(context) + "' is not a camera sequence.")
-                    .color(Color.RED));
+            context.sendMessage(Message
+                .raw("Sequence '" + sequenceArg.get(context) + "' is not a camera sequence.")
+                .color(Color.RED));
             return;
         }
 
@@ -66,14 +66,17 @@ public class RemoveKeyframeCommand extends AbstractPlayerCommand {
         assert existingPackName != null;
         var pack = AssetModule.get().getAssetPack(existingPackName);
         if (pack.isImmutable()) {
-            context.sendMessage(Message.raw("Pack " + pack.getName() + " is immutable.").color(Color.RED));
+            context.sendMessage(Message
+                .raw("Pack " + pack.getName() + " is immutable.")
+                .color(Color.RED));
             return;
         }
 
         var frame = keyFrameArg.get(context);
         var frames = seq.getKeyframes();
         if (frame >= frames.length || frame < 0) {
-            context.sendMessage(Message.raw("Frame " + frame + " out of range for sequence of length " + frames.length));
+            context.sendMessage(Message
+                .raw("Frame " + frame + " out of range for sequence of length " + frames.length));
             return;
         }
         seq.removeKeyframe(frame);
@@ -82,18 +85,18 @@ public class RemoveKeyframeCommand extends AbstractPlayerCommand {
             try {
                 seqStore.writeAssetToDisk(pack, Map.of(Path.of(seqName + ".json"), seq),
                     SingleplayerModule.isOwner(playerRef));
-                context.sendMessage(
-                    Message.translation("server.command.camerasequence.remove.keyframe.success")
-                        .param("keyframe", frame)
-                        .param("sequenceName", seqName).color(Color.GREEN)
+                context.sendMessage(Message
+                    .translation("server.command.camerasequence.remove.keyframe.success")
+                    .param("keyframe", frame)
+                    .param("sequenceName", seqName).color(Color.GREEN)
                 );
             } catch (Exception exception) {
                 LOGGER.atSevere().withCause(exception).log("Failed to save effect preset '%s'", seqName);
-                context.sendMessage(
-                    Message.translation("server.command.camerasequence.remove.keyframe.fail")
-                        .param("keyframe", frame)
-                        .param("sequenceName", seqName)
-                        .param("reason", exception.getMessage()).color(Color.RED)
+                context.sendMessage(Message
+                    .translation("server.command.camerasequence.remove.keyframe.fail")
+                    .param("keyframe", frame)
+                    .param("sequenceName", seqName)
+                    .param("reason", exception.getMessage()).color(Color.RED)
                 );
             }
         });

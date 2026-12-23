@@ -8,11 +8,11 @@ import net.lordimass.assets.keyframes.SequenceKeyframe;
 
 import javax.annotation.Nullable;
 
-public abstract class PlayerSequenceKeyframe extends SequenceKeyframe {
-    public static CodecMapCodec<PlayerSequenceKeyframe> CODEC = new CodecMapCodec<>();
+public abstract class PlayerKeyframe extends SequenceKeyframe {
+    public static CodecMapCodec<PlayerKeyframe> CODEC = new CodecMapCodec<>();
 
-    public static BuilderCodec<PlayerSequenceKeyframe> ABSTRACT_CODEC = BuilderCodec
-        .abstractBuilder(PlayerSequenceKeyframe.class, SequenceKeyframe.ABSTRACT_CODEC)
+    public static BuilderCodec<PlayerKeyframe> ABSTRACT_CODEC = BuilderCodec
+        .abstractBuilder(PlayerKeyframe.class, SequenceKeyframe.ABSTRACT_CODEC)
         .documentation("A keyframe which can be played by a player sequence.")
         .build();
 

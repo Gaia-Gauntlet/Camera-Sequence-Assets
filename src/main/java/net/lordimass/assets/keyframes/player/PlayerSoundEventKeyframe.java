@@ -21,10 +21,10 @@ import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
-public class PlayerSoundEventKeyframe extends PlayerSequenceKeyframe {
+public class PlayerSoundEventKeyframe extends PlayerKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull PlayerSoundEventKeyframe> CODEC = BuilderCodec
-        .builder(PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Play a sound event to the target player only.")
         .appendInherited(new KeyedCodec<>("SoundEvent", new ContainedAssetCodec<>(SoundEvent.class, SoundEvent.CODEC)),
             (c, v) -> c.soundEventKey = v,

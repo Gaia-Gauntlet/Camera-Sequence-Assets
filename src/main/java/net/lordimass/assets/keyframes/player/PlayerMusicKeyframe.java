@@ -11,10 +11,10 @@ import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
-public class PlayerMusicKeyframe extends PlayerSequenceKeyframe {
+public class PlayerMusicKeyframe extends PlayerKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull PlayerMusicKeyframe> CODEC = BuilderCodec
-        .builder(PlayerMusicKeyframe.class, PlayerMusicKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerMusicKeyframe.class, PlayerMusicKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Force play a music track.")
         .appendInherited(new KeyedCodec<>("MusicContainer", MusicContainer.CHILD_ASSET_CODEC),
             (c, v) -> c.music = v,

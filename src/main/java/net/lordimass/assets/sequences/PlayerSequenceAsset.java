@@ -7,7 +7,7 @@ import com.hypixel.hytale.codec.validation.Validators;
 import lombok.Getter;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
-import net.lordimass.assets.keyframes.player.PlayerSequenceKeyframe;
+import net.lordimass.assets.keyframes.player.PlayerKeyframe;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
@@ -24,7 +24,7 @@ public class PlayerSequenceAsset extends CSASequenceAsset {
             CSASequenceAsset.ABSTRACT_CODEC
         )
         .documentation("A sequence which affects only the player it is played to")
-        .appendInherited(new KeyedCodec<>("Keyframes", new ArrayCodec<>(PlayerSequenceKeyframe.CODEC, PlayerSequenceKeyframe[]::new)),
+        .appendInherited(new KeyedCodec<>("Keyframes", new ArrayCodec<>(PlayerKeyframe.CODEC, PlayerKeyframe[]::new)),
             (asset, keyframes) -> asset.keyframes = keyframes,
             asset -> asset.keyframes,
             (a, b) -> a.keyframes = b.keyframes
@@ -33,7 +33,7 @@ public class PlayerSequenceAsset extends CSASequenceAsset {
         .add()
         .build();
 
-    @Getter private PlayerSequenceKeyframe[] keyframes;
+    @Getter private PlayerKeyframe[] keyframes;
 
     @Override
     public void play(SequenceContext ctx, @Nullable Runnable onComplete) {

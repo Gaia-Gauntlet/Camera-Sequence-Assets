@@ -16,10 +16,9 @@ import com.hypixel.hytale.protocol.DepthOfFieldSettings;
 import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import lombok.Getter;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nonnull;
-
-import org.jetbrains.annotations.NotNull;
 
 public class DepthOfFieldSettingsAsset implements JsonAssetWithMap<String, DefaultAssetMap<String, DepthOfFieldSettingsAsset>> {
     public static final String ASSET_PATH = "CameraSequence/DepthOfFieldSettings";
@@ -38,38 +37,32 @@ public class DepthOfFieldSettingsAsset implements JsonAssetWithMap<String, Defau
         )
         .append(new KeyedCodec<>("FarBlurMax", Codec.FLOAT),
             (a, v) -> a.farBlurMax = v,
-            DepthOfFieldSettingsAsset::getFarBlurMax
-        )
+            DepthOfFieldSettingsAsset::getFarBlurMax)
         .addValidator(new RangeValidator<>(0F, 1F, true))
         .add()
         .append(new KeyedCodec<>("FarBlurry", Codec.FLOAT),
             (a, v) -> a.farBlurry = v,
-            DepthOfFieldSettingsAsset::getFarBlurry
-        )
+            DepthOfFieldSettingsAsset::getFarBlurry)
         .addValidator(Validators.greaterThanOrEqual(0F))
         .add()
         .append(new KeyedCodec<>("FarSharp", Codec.FLOAT),
             (a, v) -> a.farSharp = v,
-            DepthOfFieldSettingsAsset::getFarSharp
-        )
+            DepthOfFieldSettingsAsset::getFarSharp)
         .addValidator(Validators.greaterThanOrEqual(0F))
         .add()
         .append(new KeyedCodec<>("NearBlurMax", Codec.FLOAT),
             (a, v) -> a.nearBlurMax = v,
-            DepthOfFieldSettingsAsset::getNearBlurMax
-        )
+            DepthOfFieldSettingsAsset::getNearBlurMax)
         .addValidator(new RangeValidator<>(0F, 1F, true))
         .add()
         .append(new KeyedCodec<>("NearBlurry", Codec.FLOAT),
             (a, v) -> a.nearBlurry = v,
-            DepthOfFieldSettingsAsset::getNearBlurry
-        )
+            DepthOfFieldSettingsAsset::getNearBlurry)
         .addValidator(Validators.greaterThanOrEqual(0F))
         .add()
         .append(new KeyedCodec<>("NearSharp", Codec.FLOAT),
             (a, v) -> a.nearSharp = v,
-            DepthOfFieldSettingsAsset::getNearSharp
-        )
+            DepthOfFieldSettingsAsset::getNearSharp)
         .addValidator(Validators.greaterThanOrEqual(0F))
         .add()
         .build();

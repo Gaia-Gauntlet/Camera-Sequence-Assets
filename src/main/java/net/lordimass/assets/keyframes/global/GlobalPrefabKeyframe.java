@@ -1,4 +1,4 @@
-package net.lordimass.assets.keyframes;
+package net.lordimass.assets.keyframes.global;
 
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -14,12 +14,13 @@ import com.hypixel.hytale.math.vector.Vector3dUtil;
 import com.hypixel.hytale.server.core.console.ConsoleSender;
 import com.hypixel.hytale.server.core.prefab.PrefabStore;
 import lombok.Getter;
+import net.lordimass.assets.keyframes.SequenceContext;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
-public class GlobalPrefabKeyframe extends GlobalKeyframe{
+public class GlobalPrefabKeyframe extends GlobalKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull GlobalPrefabKeyframe> CODEC = BuilderCodec
         .builder(GlobalPrefabKeyframe.class, GlobalPrefabKeyframe::new, GlobalKeyframe.ABSTRACT_CODEC)
@@ -49,12 +50,10 @@ public class GlobalPrefabKeyframe extends GlobalKeyframe{
     @Getter @Nullable private Axis flip = null;
 
     @Override
-    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
+    public void runInternal(SequenceContext ctx) {
         var path = PrefabStore.get().findAssetPrefabPath(prefab);
-        if (path == null) { // Validator didn't do a very good job if this happens :P
-            if (onCompletion != null) onCompletion.run();
-            return;
-        }
+        if (path == null) return; // Validator didn't do a very good job if this happens :P
+
         var selection = PrefabStore.get().getPrefab(path);
         var rotation = transform.getRotation();
         selection = selection.rotateArbitrary(rotation.yaw(), rotation.pitch(), rotation.roll());
@@ -66,8 +65,6 @@ public class GlobalPrefabKeyframe extends GlobalKeyframe{
             Vector3dUtil.toVector3i(transform.getPosition()),
             null
         );
-
-        if (onCompletion != null) onCompletion.run();
     }
 
     public static class PrefabValidator implements Validator<String> {

@@ -12,10 +12,10 @@ import org.jspecify.annotations.Nullable;
 import javax.annotation.Nonnull;
 import java.util.concurrent.TimeUnit;
 
-public class PlayerDelayKeyframe extends PlayerSequenceKeyframe {
+public class PlayerDelayKeyframe extends PlayerKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull PlayerDelayKeyframe> CODEC = BuilderCodec
-        .builder(PlayerDelayKeyframe.class, PlayerDelayKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerDelayKeyframe.class, PlayerDelayKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Wait for the given length of time before executing the next keyframe")
         .appendInherited(new KeyedCodec<>("Duration", Codec.DOUBLE),
             (c, v) -> c.durationSeconds = v,
@@ -26,7 +26,7 @@ public class PlayerDelayKeyframe extends PlayerSequenceKeyframe {
         .add()
         .appendInherited(new KeyedCodec<>("WaitForCompletion", Codec.BOOLEAN),
             (c, v) -> c.waitForCompletion = v,
-            PlayerDelayKeyframe::isWaitForCompletion,
+            c -> c.waitForCompletion,
             (a, b) -> a.waitForCompletion = b.waitForCompletion
         )
         .documentation("Whether the sequence should wait for this to complete before starting the next keyframe.")

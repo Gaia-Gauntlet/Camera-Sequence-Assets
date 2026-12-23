@@ -1,4 +1,4 @@
-package net.lordimass.assets.keyframes;
+package net.lordimass.assets.keyframes.global;
 
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -9,15 +9,14 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import lombok.Getter;
+import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.components.NpcSelector;
 import net.lordimass.components.SequenceEntityComponent;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
 public class GlobalRemoveNpcKeyframe extends GlobalKeyframe {
-
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     @Nonnull
@@ -35,12 +34,10 @@ public class GlobalRemoveNpcKeyframe extends GlobalKeyframe {
     @Getter private NpcSelector selector = new NpcSelector();
 
     @Override
-    public void run(SequenceContext ctx, @Nullable Runnable onCompletion) {
+    public void runInternal(SequenceContext ctx) {
         World world = ctx.world();
         var store = world.getEntityStore().getStore();
         store.forEachEntityParallel(SequenceEntityComponent.getComponentType(), this::despawn);
-
-        if (onCompletion != null) onCompletion.run();
     }
 
     private void despawn(int i, ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> commandBuffer) {

@@ -4,40 +4,20 @@ import com.hypixel.hytale.builtin.teleport.components.TeleportHistory;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.console.ConsoleSender;
-import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.Universe;
-import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import lombok.Getter;
-import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.utils.TeleportUtils;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Vector3d;
-import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nonnull;
-import java.lang.reflect.Field;
 import java.util.Deque;
-import java.util.HashSet;
 
-import static com.hypixel.hytale.server.core.Message.translation;
-
-public class PlayerTeleportHistoryKeyframe extends PlayerSequenceKeyframe {
+public class PlayerTeleportHistoryKeyframe extends PlayerKeyframe {
 
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     public static final BuilderCodec<@NotNull PlayerTeleportHistoryKeyframe> CODEC = BuilderCodec
-        .builder(PlayerTeleportHistoryKeyframe.class, PlayerTeleportHistoryKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerTeleportHistoryKeyframe.class, PlayerTeleportHistoryKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Teleport the player back (or forwards) in their Teleport history")
         .appendInherited(new KeyedCodec<>("Forwards", Codec.INTEGER),
             (c, v) -> c.forwards = v,

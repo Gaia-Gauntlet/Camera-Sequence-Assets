@@ -13,13 +13,13 @@ public class NpcSelector {
     public static final BuilderCodec<NpcSelector> CODEC = BuilderCodec
         .builder(NpcSelector.class, NpcSelector::new)
         .metadata(UIDisplayMode.COMPACT)
-        .append(new KeyedCodec<>("SelectorClassName", Codec.STRING),
+        .append(new KeyedCodec<>("Class", Codec.STRING),
             (c, v) -> c.selectorClassName = v,
             c -> c.selectorClassName)
         .documentation("An arbitrary class to be given to the NPC, can be used as a one-to-many " +
             "selector in other keyframes.")
         .add()
-        .append(new KeyedCodec<>("SelectorId", Codec.STRING),
+        .append(new KeyedCodec<>("Identifier", Codec.STRING),
             (c, v) -> c.selectorId = v,
             c -> c.selectorId)
         .documentation("An arbitrary id to be given to the NPC, can be used as a one-to-one " +
@@ -38,9 +38,17 @@ public class NpcSelector {
     }
 
     public boolean matches(NpcSelector other) {
-        if (this.selectorId != null && Objects.equals(this.selectorId, other.selectorId)) return true;
-        if (this.selectorClassName != null && Objects.equals(this.selectorClassName, other.selectorClassName)) return true;
-        return false;
+        return matchesClass(other) || matchesId(other);
+    }
+
+    public boolean matchesClass(NpcSelector other) {
+        return other.selectorClassName != null
+            && Objects.equals(this.selectorClassName, other.selectorClassName);
+    }
+
+    public boolean matchesId(NpcSelector other) {
+        return other.selectorId != null
+            && Objects.equals(this.selectorId, other.selectorId);
     }
 
     public NpcSelector clone() {

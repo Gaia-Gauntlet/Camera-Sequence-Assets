@@ -7,14 +7,13 @@ import com.hypixel.hytale.server.core.Message;
 import lombok.Getter;
 import net.lordimass.assets.keyframes.SequenceContext;
 import org.jetbrains.annotations.NotNull;
-import org.jspecify.annotations.Nullable;
 
 import javax.annotation.Nonnull;
 
-public class PlayerMessageKeyframe extends PlayerSequenceKeyframe {
+public class PlayerMessageKeyframe extends PlayerKeyframe {
     @Nonnull
     public static final BuilderCodec<@NotNull PlayerMessageKeyframe> CODEC = BuilderCodec
-        .builder(PlayerMessageKeyframe.class, PlayerMessageKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerMessageKeyframe.class, PlayerMessageKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Send a message to the target player in game chat.")
         .appendInherited(new KeyedCodec<>("Message", Codec.STRING),
             (c, v) -> c.message = v,

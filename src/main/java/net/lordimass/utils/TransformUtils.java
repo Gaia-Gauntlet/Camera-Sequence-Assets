@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3d;
 
-public class TransformUtils {
+public final class TransformUtils {
     public static final Codec<EasingType> EASING_CODEC = new EnumCodec<>(EasingType.class);
 
     private TransformUtils() {}

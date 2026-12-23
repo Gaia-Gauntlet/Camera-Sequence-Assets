@@ -9,23 +9,19 @@ import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import lombok.Getter;
-import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.utils.TransformUtils;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
-import java.util.HashSet;
-
-public class PlayerTeleportKeyframe extends PlayerSequenceKeyframe {
+public class PlayerTeleportKeyframe extends PlayerKeyframe {
 
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     public static final BuilderCodec<@NotNull PlayerTeleportKeyframe> CODEC = BuilderCodec
-        .builder(PlayerTeleportKeyframe.class, PlayerTeleportKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerTeleportKeyframe.class, PlayerTeleportKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Teleport the player to a new location")
         .appendInherited(new KeyedCodec<>("TargetTransform", Transform.CODEC_DEGREES),
             (c, v) -> c.targetTransform = v,

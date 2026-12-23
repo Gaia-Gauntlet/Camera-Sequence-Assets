@@ -20,7 +20,7 @@ import java.util.Deque;
 
 import static com.hypixel.hytale.server.core.Message.translation;
 
-public class TeleportUtils {
+public final class TeleportUtils {
 
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 

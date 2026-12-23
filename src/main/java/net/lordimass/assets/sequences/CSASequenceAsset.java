@@ -1,7 +1,6 @@
 package net.lordimass.assets.sequences;
 
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.keyframes.SequenceKeyframe;
 import org.jetbrains.annotations.NotNull;

@@ -5,7 +5,7 @@ import com.hypixel.hytale.protocol.packets.voice.VoiceConfig;
 import com.hypixel.hytale.server.core.modules.voice.VoiceModule;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 
-public class VoiceUtils {
+public final class VoiceUtils {
     public static void disableVoice(PlayerRef playerRef) {
         var voice = VoiceModule.get();
         var config = new VoiceConfig();

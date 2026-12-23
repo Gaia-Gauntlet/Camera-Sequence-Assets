@@ -8,12 +8,9 @@ import com.hypixel.hytale.server.core.asset.HytaleAssetStore;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.JavaPluginInit;
 import net.lordimass.assets.*;
-import net.lordimass.assets.keyframes.*;
 import net.lordimass.assets.keyframes.camera.*;
 import net.lordimass.assets.keyframes.player.*;
-import net.lordimass.assets.keyframes.sequence.PlaySequenceKeyframe;
 import net.lordimass.assets.sequences.CameraSequenceAsset;
-import net.lordimass.assets.sequences.GlobalSequenceAsset;
 import net.lordimass.assets.sequences.PlayerSequenceAsset;
 import net.lordimass.assets.sequences.SequenceAsset;
 import net.lordimass.command.SequenceCommand;
@@ -72,16 +69,16 @@ public class Main extends JavaPlugin {
         CameraSequenceKeyframe.CODEC.register("Delay", CameraDelayKeyframe.class, CameraDelayKeyframe.CODEC);
 
         SequenceAsset.CODEC.register("Player", PlayerSequenceAsset.class, PlayerSequenceAsset.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("Delay", PlayerDelayKeyframe.class, PlayerDelayKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("Message", PlayerMessageKeyframe.class, PlayerMessageKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("Music", PlayerMusicKeyframe.class, PlayerMusicKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("SoundEvent", PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("SpawnParticle", PlayerSpawnParticleKeyframe.class, PlayerSpawnParticleKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("Teleport", PlayerTeleportKeyframe.class, PlayerTeleportKeyframe.CODEC);
-        PlayerSequenceKeyframe.CODEC.register("TeleportHistory", PlayerTeleportHistoryKeyframe.class, PlayerTeleportHistoryKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("Delay", PlayerDelayKeyframe.class, PlayerDelayKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("Message", PlayerMessageKeyframe.class, PlayerMessageKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("Music", PlayerMusicKeyframe.class, PlayerMusicKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("SoundEvent", PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("SpawnParticle", PlayerSpawnParticleKeyframe.class, PlayerSpawnParticleKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("Teleport", PlayerTeleportKeyframe.class, PlayerTeleportKeyframe.CODEC);
+        PlayerKeyframe.CODEC.register("TeleportHistory", PlayerTeleportHistoryKeyframe.class, PlayerTeleportHistoryKeyframe.CODEC);
 
 //        SequenceAsset.CODEC.register("Global", GlobalSequenceAsset.class, GlobalSequenceAsset.CODEC);
-//        GlobalKeyframe.CODEC.register("Delay", DelayKeyframe.class, DelayKeyframe.CODEC);
+//        GlobalKeyframe.CODEC.register("Delay", GlobalDelayKeyframe.class, GlobalDelayKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("Message", PlayerMessageKeyframe.class, PlayerMessageKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("SoundEvent", PlayerSoundEventKeyframe.class, PlayerSoundEventKeyframe.CODEC);
 //        GlobalKeyframe.CODEC.register("SpawnNpc", GlobalSpawnNpcKeyframe.class, GlobalSpawnNpcKeyframe.CODEC);

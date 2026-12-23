@@ -3,7 +3,6 @@ package net.lordimass.assets.keyframes.player;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
-import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.math.vector.Transform;
@@ -12,26 +11,21 @@ import com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem;
 import com.hypixel.hytale.server.core.codec.ProtocolCodecs;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
-import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import lombok.Getter;
-import net.lordimass.assets.keyframes.GlobalKeyframe;
 import net.lordimass.assets.keyframes.SequenceContext;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 
-public class PlayerSpawnParticleKeyframe extends PlayerSequenceKeyframe {
+public class PlayerSpawnParticleKeyframe extends PlayerKeyframe {
 
     public static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     public static final BuilderCodec<@NotNull PlayerSpawnParticleKeyframe> CODEC = BuilderCodec
-        .builder(PlayerSpawnParticleKeyframe.class, PlayerSpawnParticleKeyframe::new, PlayerSequenceKeyframe.ABSTRACT_CODEC)
+        .builder(PlayerSpawnParticleKeyframe.class, PlayerSpawnParticleKeyframe::new, PlayerKeyframe.ABSTRACT_CODEC)
         .documentation("Spawn a particle effect")
         .appendInherited(new KeyedCodec<>("ParticleName", Codec.STRING),
             (c, v) -> c.particleName = v,
