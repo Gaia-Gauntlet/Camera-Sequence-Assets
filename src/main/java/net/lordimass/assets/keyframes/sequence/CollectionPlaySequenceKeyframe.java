@@ -5,9 +5,9 @@ import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.sequences.SequenceAsset;
 import org.jspecify.annotations.Nullable;
 
-public class PlaySequenceKeyframe extends SequenceSequenceKeyframe {
-//    public static final BuilderCodec<@NonNull PlaySequenceKeyframe> CODEC = BuilderCodec
-//        .builder(PlaySequenceKeyframe.class, PlaySequenceKeyframe::new, GlobalAwaitedKeyframe.ABSTRACT_CODEC)
+public class CollectionPlaySequenceKeyframe extends CollectionSequenceKeyframe {
+//    public static final BuilderCodec<@NonNull CollectionPlaySequenceKeyframe> CODEC = BuilderCodec
+//        .builder(CollectionPlaySequenceKeyframe.class, CollectionPlaySequenceKeyframe::new, GlobalAwaitedKeyframe.ABSTRACT_CODEC)
 //        .appendInherited(new KeyedCodec<>("Sequence", SequenceAsset.CHILD_ASSET_CODEC),
 //            (c, v) -> c.sequenceName = v,
 //            c -> c.sequenceName,

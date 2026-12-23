@@ -17,5 +17,6 @@
     }
   ],
   "DisableVoice": true,
-  "HideUi": true
+  "HideUi": true,
+  "Important": false
 }

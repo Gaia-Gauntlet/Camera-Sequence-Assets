@@ -1,19 +1,17 @@
-package net.lordimass.command;
+package net.lordimass.commands;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
-import com.hypixel.hytale.server.core.command.system.arguments.system.OptionalArg;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
-import com.hypixel.hytale.server.core.command.system.arguments.types.ArgTypes;
-import com.hypixel.hytale.server.core.command.system.arguments.types.AssetArgumentType;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractTargetPlayerCommand;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import net.lordimass.assets.keyframes.SequenceContext;
 import net.lordimass.assets.sequences.SequenceAsset;
+import net.lordimass.commands.argumentTypes.SuggestionPredicatedAssetArgumentType;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -21,9 +19,11 @@ import java.awt.*;
 
 public class SequenceCommand extends AbstractTargetPlayerCommand {
     final RequiredArg<SequenceAsset> sequenceArg = withRequiredArg("sequence", "The ID of the sequence asset to play back",
-        new AssetArgumentType<>("SequenceAsset", SequenceAsset.class,
-            "Sequence Asset"));
-    final OptionalArg<Integer> keyFrameArg = withOptionalArg("Keyframe", "Keyframe to jump to", ArgTypes.INTEGER);;
+        new SuggestionPredicatedAssetArgumentType<>(
+            "SequenceAsset",
+            SequenceAsset.class,
+            "Sequence Asset",
+            SequenceAsset::isImportant));
 
     public SequenceCommand() {
         super("sequence", "Play back a camera sequence asset.");
@@ -45,33 +45,6 @@ public class SequenceCommand extends AbstractTargetPlayerCommand {
                 .color(Color.RED));
             return;
         }
-//        var seq = originalSeq.clone();
-
-//        var frame = keyFrameArg.get(commandContext);
-
-//        Runnable onComplete = () -> {
-//            commandContext.sendMessage(Message.raw("Sequence completed").color(Color.GREEN));
-//        };
-
-//        if (frame != null) { // play from the single frame instead
-//            var frames = seq.getKeyframes();
-//            if (frame < 0 || frame >= frames.length) {
-//                commandContext.sendMessage(
-//                        Message.raw("Frame " + frame + " is out of range! Max is " + frames.length));
-//                return;
-//            }
-//
-//            SequenceKeyframe[] reorderedFrames = new SequenceKeyframe[frames.length - frame];
-//            System.arraycopy(frames, frame, reorderedFrames, 0, reorderedFrames.length);
-//            seq.setKeyframes(reorderedFrames);
-//
-//            commandContext.sendMessage(
-//                    Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' from frame " + frame + " to player."));
-//            return;
-//        } else {
-//            commandContext.sendMessage(
-//                Message.raw("Playing sequence '" + sequenceArg.get(commandContext).getId() + "' to player."));
-//        }
 
         seq.play(new SequenceContext(world, playerRef));
     }

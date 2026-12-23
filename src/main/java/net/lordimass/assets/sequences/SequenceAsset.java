@@ -9,6 +9,7 @@ import com.hypixel.hytale.assetstore.codec.ContainedAssetCodec;
 import com.hypixel.hytale.assetstore.map.DefaultAssetMap;
 import com.hypixel.hytale.assetstore.map.JsonAssetWithMap;
 import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.codec.codecs.array.ArrayCodec;
 import com.hypixel.hytale.codec.validation.ValidatorCache;
@@ -42,12 +43,22 @@ public abstract class SequenceAsset implements JsonAssetWithMap<String, DefaultA
 
     @Nonnull public static final BuilderCodec<@NotNull SequenceAsset> ABSTRACT_CODEC = BuilderCodec
         .abstractBuilder(SequenceAsset.class)
+        .appendInherited(new KeyedCodec<>("Important", Codec.BOOLEAN),
+            (c, v) -> c.important = v,
+            c -> c.important,
+            (a, b) -> a.important = b.important)
+        .documentation("Whether this sequence is classified as 'important'. If it is not, it will" +
+            " not be suggested as a sequence to play through the /sequence command (although it " +
+            "can still be typed manually, it just won't be suggested).\nThis is useful when " +
+            "segmenting sequences to prevent clogging up the autocomplete.")
+        .add()
         .build();
 
     public static final ValidatorCache<String> VALIDATOR_CACHE = new ValidatorCache<>(new AssetKeyValidator<>(SequenceAsset::getAssetStore));
 
     AssetExtraInfo.Data data;
     @Getter String id;
+    @Getter boolean important = true;
 
     public SequenceAsset() {}
 

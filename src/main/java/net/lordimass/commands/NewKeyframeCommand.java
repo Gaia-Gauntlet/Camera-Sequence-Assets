@@ -1,4 +1,4 @@
-package net.lordimass.command;
+package net.lordimass.commands;
 
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -21,6 +21,7 @@ import net.lordimass.assets.keyframes.camera.CameraCameraKeyframe;
 import net.lordimass.assets.sequences.CameraSequenceAsset;
 import net.lordimass.assets.DepthOfFieldSettingsAsset;
 import net.lordimass.assets.sequences.SequenceAsset;
+import net.lordimass.commands.argumentTypes.SuggestionPredicatedAssetArgumentType;
 import net.lordimass.utils.TransformUtils;
 
 import javax.annotation.Nonnull;
@@ -31,7 +32,12 @@ import java.util.Map;
 public class NewKeyframeCommand extends AbstractPlayerCommand {
     private final RequiredArg<SequenceAsset> sequenceArg = withRequiredArg("sequence",
         "The ID of the camera sequence asset to append the frame to",
-        new AssetArgumentType<>("CameraAsset", SequenceAsset.class, "Camera Asset"));
+        new SuggestionPredicatedAssetArgumentType<>(
+            "CameraAsset",
+            SequenceAsset.class,
+            "Camera Asset",
+            seq -> seq instanceof CameraSequenceAsset
+        ));
     private final OptionalArg<String> commentsArg = withOptionalArg("comments",
         "Human readable notes to attack to the keyframe.",
         ArgTypes.STRING);
@@ -47,7 +53,9 @@ public class NewKeyframeCommand extends AbstractPlayerCommand {
     private final OptionalArg<DepthOfFieldSettingsAsset> depthOfFieldArg = withOptionalArg("depthoffield",
         "Depth of field preset effect.",
         new AssetArgumentType<>("DepthOfFieldAsset", DepthOfFieldSettingsAsset.class, "Depth of field asset"));
-    private final OptionalArg<Integer> keyFrameArg = withOptionalArg("Keyframe", "Keyframe to overwrite", ArgTypes.INTEGER);;
+    private final OptionalArg<Integer> keyFrameArg = withOptionalArg("Keyframe",
+        "Keyframe to overwrite",
+        ArgTypes.INTEGER);
 
 
     public NewKeyframeCommand() {
